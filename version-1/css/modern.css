@@ -905,6 +905,7 @@ body .progress-wrap:hover { transform: translateY(-3px); }
 .sm-section--dark .sm-lead { color: rgba(255, 255, 255, .72); }
 .sm-grad-text { background: var(--sm-grad-text); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; }
 .sm-grad-text--dark { background-image: var(--sm-grad-text-dark); }
+.sm-grad-text--green { background-image: linear-gradient(92deg, #15803d 0%, #16a34a 55%, #22c55e 100%); }
 .sm-center { text-align: center; }
 .sm-center .sm-lead { margin-left: auto; margin-right: auto; }
 .sm-head { margin-bottom: clamp(40px, 5vw, 64px); }
@@ -1355,8 +1356,8 @@ body.sm-home .bt-content-wrap { padding-top: 0 !important; margin-top: 0 !import
 .sm-value strong { display: block; font-size: 16px; font-weight: 800; color: var(--sm-ink); margin-bottom: 4px; }
 .sm-value span { font-size: 14px; color: var(--sm-muted); line-height: 1.5; display: block; }
 
-/* ----- Specialist manufacturing: specials, CBPMs, clinical trial supplies ----- */
-.sm-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; max-width: 1040px; margin: 0 auto; }
+/* ----- Specialist services: specials, CBPMs, comparators ----- */
+.sm-services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; max-width: 1280px; margin: 0 auto; }
 .sm-service {
   position: relative;
   display: flex;
