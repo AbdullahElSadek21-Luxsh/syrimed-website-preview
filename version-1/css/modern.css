@@ -21,7 +21,7 @@
   --sm-muted: #6b7a90;
   --sm-line: #e3eaf3;
   --sm-surface: #ffffff;
-  --sm-bg: #f4f8fd;
+  --sm-bg: #edf3fa;
   --sm-bg-2: #eaf2fb;
 
   --sm-grad: linear-gradient(135deg, #13a3fa 0%, #0a6fd6 55%, #0f2c55 100%);
@@ -783,7 +783,6 @@ body .bt-site-footer .footer_logo img { max-width: 190px; }
 .sm-footer-cta h2 { color: #fff !important; font-size: clamp(1.5rem, 2.6vw, 2.2rem) !important; font-weight: 800 !important; margin: 0 0 6px !important; line-height: 1.15 !important; }
 .sm-footer-cta p { color: rgba(255, 255, 255, .82) !important; margin: 0 !important; max-width: 560px; }
 body:has(.sm-footer-cta) .bt-site-footer > .bt_bb_wrapper > .bt_bb_section { padding-top: 150px !important; }
-
 /* Back-to-top ring (theme .progress-wrap) */
 body .progress-wrap {
   right: 28px !important;
@@ -1073,20 +1072,28 @@ body .progress-wrap:hover { transform: translateY(-3px); }
 @keyframes sm-scrolldot { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
 /* ----- Marquee ----- */
+/* navy band: breaks up the white run between "Who we are" and "What we do" */
 .sm-marquee {
   position: relative;
-  padding: 26px 0;
-  background: #fff;
-  border-bottom: 1px solid var(--sm-line);
+  padding: 24px 0;
+  background: linear-gradient(90deg, #0a1f3d 0%, #0f2c55 50%, #0a1f3d 100%);
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
+.sm-marquee::before, .sm-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 12%;
+  z-index: 1;
+  pointer-events: none;
+}
+.sm-marquee::before { left: 0; background: linear-gradient(90deg, #0a1f3d, rgba(10, 31, 61, 0)); }
+.sm-marquee::after { right: 0; background: linear-gradient(270deg, #0a1f3d, rgba(10, 31, 61, 0)); }
 .sm-marquee__track { display: flex; width: max-content; animation: sm-marquee 48s linear infinite; }
 .sm-marquee:hover .sm-marquee__track { animation-play-state: paused; }
 .sm-marquee__group { display: flex; align-items: center; gap: 0; }
-.sm-marquee__item { display: inline-flex; align-items: center; gap: 14px; padding: 0 28px; font-size: 1.1rem; font-weight: 700; color: var(--sm-ink); white-space: nowrap; letter-spacing: -.01em; }
-.sm-marquee__item::before { content: ""; width: 10px; height: 10px; border-radius: 3px; transform: rotate(45deg); background: var(--sm-grad-btn); }
+.sm-marquee__item { display: inline-flex; align-items: center; gap: 14px; padding: 0 28px; font-size: 1.1rem; font-weight: 700; color: rgba(255, 255, 255, .92); white-space: nowrap; letter-spacing: -.01em; }
+.sm-marquee__item::before { content: ""; width: 10px; height: 10px; border-radius: 3px; transform: rotate(45deg); background: linear-gradient(135deg, #6fd8ff, #13a3fa); }
 .sm-marquee__label { flex: none; }
 
 /* ----- About split ----- */
@@ -1333,6 +1340,55 @@ body.sm-home .bt-content-wrap { padding-top: 0 !important; margin-top: 0 !import
 .sm-value:hover { transform: translateY(-4px); box-shadow: var(--sm-shadow); }
 .sm-value strong { display: block; font-size: 16px; font-weight: 800; color: var(--sm-ink); margin-bottom: 4px; }
 .sm-value span { font-size: 14px; color: var(--sm-muted); line-height: 1.5; display: block; }
+
+/* ----- Specialist manufacturing: specials, CBPMs, clinical trial supplies ----- */
+.sm-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; max-width: 1040px; margin: 0 auto; }
+.sm-service {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3vw, 36px);
+  border-radius: var(--sm-radius-lg);
+  background: #fff;
+  border: 1px solid var(--sm-line);
+  box-shadow: var(--sm-shadow-sm);
+  overflow: hidden;
+  transition: transform .5s var(--sm-ease), box-shadow .5s var(--sm-ease), border-color .3s ease;
+}
+.sm-service::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--sm-grad-btn);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .6s var(--sm-ease);
+}
+.sm-service:hover { transform: translateY(-6px); box-shadow: var(--sm-shadow-lg); border-color: rgba(19, 163, 250, .35); }
+.sm-service:hover::before { transform: scaleX(1); }
+.sm-service__icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  display: grid; place-items: center;
+  margin-bottom: 22px;
+  color: var(--sm-blue-600);
+  background: linear-gradient(135deg, rgba(19, 163, 250, .15), rgba(10, 111, 214, .06));
+  transition: transform .6s var(--sm-ease), background .4s ease, color .4s ease;
+}
+.sm-service__icon svg { width: 28px; height: 28px; }
+.sm-service:hover .sm-service__icon { transform: rotate(-6deg) scale(1.06); background: var(--sm-grad-btn); color: #fff; }
+.sm-service h3 { font-size: 1.35rem !important; font-weight: 800 !important; color: var(--sm-ink) !important; margin: 0 0 12px !important; letter-spacing: -.02em !important; }
+.sm-service > p { margin: 0 0 20px; font-size: 15.5px; line-height: 1.7; color: var(--sm-body); }
+.sm-service__facts { margin: 0 0 24px; display: grid; gap: 14px; }
+.sm-service__facts > div { padding-top: 14px; border-top: 1px solid var(--sm-line); }
+.sm-service__facts dt { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--sm-blue-600); margin-bottom: 4px; }
+.sm-service__facts dd { margin: 0; font-size: 15px; line-height: 1.6; color: var(--sm-ink); }
+.sm-service__cta, .sm-service__btn { margin-top: auto; align-self: flex-start; }
+
+@media (max-width: 991px) {
+  .sm-services { grid-template-columns: 1fr; }
+}
 
 /* --------------------------------------------------------------------------
    12b. Product information: HCP gate, HCP and patient product pages
