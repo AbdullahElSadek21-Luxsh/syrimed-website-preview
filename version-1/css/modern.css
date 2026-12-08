@@ -783,6 +783,14 @@ body .bt-site-footer .footer_logo img { max-width: 190px; }
 .sm-footer-cta h2 { color: #fff !important; font-size: clamp(1.5rem, 2.6vw, 2.2rem) !important; font-weight: 800 !important; margin: 0 0 6px !important; line-height: 1.15 !important; }
 .sm-footer-cta p { color: rgba(255, 255, 255, .82) !important; margin: 0 !important; max-width: 560px; }
 body:has(.sm-footer-cta) .bt-site-footer > .bt_bb_wrapper > .bt_bb_section { padding-top: 150px !important; }
+/* homepage: Partnership (dark) is the last section and runs into the dark footer; mark the edge */
+body.sm-home .bt-site-footer > .bt_bb_wrapper > .bt_bb_section {
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  /* glow from the bottom corners, so the top meets the dark Partnership section cleanly */
+  background-image:
+    radial-gradient(45% 65% at 100% 100%, rgba(19, 163, 250, .16), transparent 60%),
+    radial-gradient(40% 60% at 0% 100%, rgba(79, 141, 255, .12), transparent 60%) !important;
+}
 /* Back-to-top ring (theme .progress-wrap) */
 body .progress-wrap {
   right: 28px !important;
@@ -847,7 +855,13 @@ body .progress-wrap:hover { transform: translateY(-3px); }
    -------------------------------------------------------------------------- */
 .sm-container { width: 100%; max-width: var(--sm-container); margin: 0 auto; padding: 0 24px; }
 .sm-section { position: relative; padding: clamp(72px, 9vw, 128px) 0; }
-.sm-section--tint { background: var(--sm-bg); }
+/* light sections: a clean brand-blue wash with soft corner glows, not a flat grey block */
+.sm-section--tint {
+  background:
+    radial-gradient(55% 60% at 100% 0%, rgba(19, 163, 250, .10), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, rgba(79, 141, 255, .08), transparent 70%),
+    linear-gradient(180deg, #f4f9ff 0%, #eaf4fe 100%);
+}
 .sm-section--dark { background: var(--sm-navy-950); color: rgba(255, 255, 255, .78); overflow: hidden; }
 
 .sm-eyebrow {
@@ -1076,7 +1090,7 @@ body .progress-wrap:hover { transform: translateY(-3px); }
 .sm-marquee {
   position: relative;
   padding: 24px 0;
-  background: linear-gradient(90deg, #0a1f3d 0%, #0f2c55 50%, #0a1f3d 100%);
+  background: linear-gradient(90deg, #0a6fd6 0%, #13a3fa 50%, #0a6fd6 100%);
   overflow: hidden;
 }
 .sm-marquee::before, .sm-marquee::after {
@@ -1087,13 +1101,13 @@ body .progress-wrap:hover { transform: translateY(-3px); }
   z-index: 1;
   pointer-events: none;
 }
-.sm-marquee::before { left: 0; background: linear-gradient(90deg, #0a1f3d, rgba(10, 31, 61, 0)); }
-.sm-marquee::after { right: 0; background: linear-gradient(270deg, #0a1f3d, rgba(10, 31, 61, 0)); }
+.sm-marquee::before { left: 0; background: linear-gradient(90deg, #0a6fd6, rgba(10, 111, 214, 0)); }
+.sm-marquee::after { right: 0; background: linear-gradient(270deg, #0a6fd6, rgba(10, 111, 214, 0)); }
 .sm-marquee__track { display: flex; width: max-content; animation: sm-marquee 48s linear infinite; }
 .sm-marquee:hover .sm-marquee__track { animation-play-state: paused; }
 .sm-marquee__group { display: flex; align-items: center; gap: 0; }
 .sm-marquee__item { display: inline-flex; align-items: center; gap: 14px; padding: 0 28px; font-size: 1.1rem; font-weight: 700; color: rgba(255, 255, 255, .92); white-space: nowrap; letter-spacing: -.01em; }
-.sm-marquee__item::before { content: ""; width: 10px; height: 10px; border-radius: 3px; transform: rotate(45deg); background: linear-gradient(135deg, #6fd8ff, #13a3fa); }
+.sm-marquee__item::before { content: ""; width: 10px; height: 10px; border-radius: 3px; transform: rotate(45deg); background: rgba(255, 255, 255, .85); }
 .sm-marquee__label { flex: none; }
 
 /* ----- About split ----- */
