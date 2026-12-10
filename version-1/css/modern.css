@@ -1146,14 +1146,14 @@ body .progress-wrap:hover { transform: translateY(-3px); }
 .sm-stats { position: relative; z-index: 2; margin-top: clamp(-90px, -6vw, -60px); }
 .sm-stats__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border-radius: var(--sm-radius-lg);
   background: #fff;
   box-shadow: var(--sm-shadow-lg);
   border: 1px solid var(--sm-line);
   overflow: hidden;
 }
-.sm-stat { position: relative; padding: clamp(26px, 3vw, 40px) clamp(20px, 2.5vw, 34px); }
+.sm-stat { position: relative; padding: clamp(26px, 3vw, 40px) clamp(20px, 2.5vw, 34px); text-align: center; }
 .sm-stat + .sm-stat::before { content: ""; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: var(--sm-line); }
 .sm-stat__num { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-bottom: 10px; }
 .sm-stat__num span { background: var(--sm-grad-text-dark); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
